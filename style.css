@@ -1,0 +1,133 @@
+body, html{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    background-color: #000;
+    font-family: sans-serif;
+}
+
+header {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    background-color: #fff;
+    padding: 1em 0 3em;
+    margin-bottom: 3em;
+}
+
+.top-timezone, #searchTimeZone {
+    border: 1px solid #000;
+    width: clamp(300px, 50%, 600px);
+    padding: 0.5em 2em;
+}
+
+#searchTimeZone {
+    width: 100%;
+    border: 1px solid white;
+    padding: 0;
+}
+
+.top-timezone p, #searchTimeZone p {
+    display: flex;
+    gap:1em;
+}
+
+.top-timezone .location > span, #searchTimeZone .location > span {
+    width: 100%;
+    display: flex;
+    gap: 1em;
+}
+
+main {
+    width: clamp(300px, 55%, 600px);
+    margin: 0 auto 100px;
+    color: white;
+}
+form {
+    width: 100%;
+    color:white;
+
+    display: flex;
+    flex-direction: column;
+    gap: 1.4em
+}
+
+form label {
+    font-size: 3em;
+    font-weight: bold;
+}
+form input {
+    flex:1;
+    padding: 0.7em;
+    background-color: transparent;
+    border: 1px solid #fff;
+    color:white;
+}
+
+form button {
+    width:fit-content;
+    padding: 0.5em 4em;
+    cursor: pointer;
+}
+
+form button:hover {
+    background-color: #fff;
+    color: #000;
+}
+
+main h2 {
+    color: white;
+    font-size: 2em;
+    margin-top: 1.5em;
+}
+
+.toast{
+    position: fixed;
+    right:1em;
+    top:2em;
+    border: 10px solid transparent;
+    border-image-source: url('border-pattern.png');
+    border-image-slice: 20;
+    border-image-repeat: round;
+    z-index: 999;
+    padding: 0.5em 1em;
+    background-color: rgb(244, 178, 57);
+    color:white;
+    font-weight: bold;
+    border-radius: 0.2em;
+    animation: toast 0.3s ease-in-out;
+}
+
+@keyframes toast {
+    0% {
+        right: -100px;
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+.red {
+    color: red;
+}
+
+#loader {
+    display: inline-block;
+    color: black;
+    font-size: larger;
+    transition: 0.3s ease-in-out;
+    animation: rotate 0.5s linear infinite;
+}
+
+@keyframes rotate {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
